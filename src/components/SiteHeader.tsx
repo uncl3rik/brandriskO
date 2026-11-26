@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ShieldIcon } from "@/components/Icons";
 
 const navigation = [
   { href: "/", label: "Kontrollera plats" },
@@ -18,7 +19,7 @@ export function SiteHeader() {
       <Link className="brand" href="/" aria-label="Brandrisk – startsida">
         <Image className="brand-logo" src="/brandrisk-logo.svg" alt="" width={342.23} height={54} unoptimized preload />
       </Link>
-      <span className="authority-note">Myndighetsdata · uppdateras löpande</span>
+      <span className="authority-note"><ShieldIcon size={16} />Myndighetsdata · uppdateras löpande</span>
     </header>
     <nav className="site-nav" aria-label="Huvudnavigation">
       <div className="site-nav-inner">

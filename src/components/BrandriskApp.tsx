@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FireResult } from "@/components/FireResult";
 import { LocationSearch } from "@/components/LocationSearch";
-import { ForestScene } from "@/components/ForestScene";
+import { FireIcon, PinIcon } from "@/components/Icons";
 import { requestTimeout } from "@/lib/request-timeout";
 import type { FireStatus, GeocodeResult, PlaceKind } from "@/lib/types";
 
@@ -167,25 +167,24 @@ export function BrandriskApp({ initialQuery, initialLocation, children }: { init
   }
 
   return <main id="main-content" ref={mainContent}>
-    {mode === "landing" && <section className="outdoor-hero" aria-labelledby="outdoor-heading"><div className="outdoor-layout">
-      <div className="outdoor-copy">
-      <p className="outdoor-eyebrow"><span /> Din nästa utflykt börjar här</p>
-      <h1 id="outdoor-heading">Ut idag?<br /><span>Kolla läget</span><br />först.</h1>
-      <p className="outdoor-intro">Skogen väntar. Kolla vädret, brandrisken och eldningsförbuden innan du ger dig ut.</p>
-      <div className="outdoor-search">
-      <p className="search-kicker">VAR GÅR DITT NÄSTA ÄVENTYR?</p>
+    {mode === "landing" && <section className="fire-landing" aria-labelledby="fire-heading"><div className="fire-landing-inner">
+      <div className="fire-landing-copy">
+      <p className="eyebrow"><span className="eyebrow-icon"><FireIcon /></span>Brandrisk i skog och mark</p>
+      <h1 id="fire-heading">Innan du eldar<span className="heading-stop">.</span></h1>
+      <p className="fire-landing-intro">Se aktuell brandrisk, registrerade eldningsförbud och brandriskprognosen för din plats.</p>
+      <p className="fire-landing-source">Myndighetsdata via Brandrisk Ute</p>
+      </div>
+      <div className="fire-search">
+      <div className="search-heading"><span className="search-location-icon"><PinIcon /></span><div><h2>Kontrollera din plats</h2><p>Använd din position eller sök en ort.</p></div></div>
       <LocationSearch busy={false} query={query} onQueryChange={setQuery} onLocate={locate} onSearch={search} />
       <p className="checked">Ortsökning: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
       {matches.length > 0 && <div className="place-options" ref={searchFeedback} tabIndex={-1} aria-labelledby="place-options-heading"><h2 id="place-options-heading">Välj plats</h2><ul>{matches.map((place, index) => <li key={`${place.slug}-${index}`}><button type="button" onClick={() => void loadStatus(place, true)}><strong>{place.name}</strong><span>{place.displayName}</span></button></li>)}</ul></div>}
       {error && <div className="inline-error" role="alert" ref={searchFeedback} tabIndex={-1}>{error}</div>}
       </div>
-      </div>
-      <ForestScene />
     </div>
-    <div className="outdoor-strip"><span>En liten koll. Stor omtanke.</span><p>Brandrisk <span aria-hidden="true">·</span> Eldningsförbud <span aria-hidden="true">·</span> Prognos</p>{children && <a href="#check-heading">Så fungerar det <span aria-hidden="true">↓</span></a>}</div>
     </section>}
     {mode === "loading" && <section className="hero"><div className="hero-inner loading-panel"><div className="loading-card"><div role="status" aria-live="polite"><div className="spinner" aria-hidden="true" /><h1 tabIndex={-1}>{loadingText}</h1><p>{loadingText === "Hämtar din position…" ? "Tillåt platsåtkomst om webbläsaren frågar. Du kan också avbryta och söka efter en ort." : "Vi kontrollerar svenska myndigheters aktuella data."}</p></div><button className="change-button mt-6" type="button" onClick={reset}>Avbryt och sök plats</button></div></div></section>}
     {mode === "result" && status && <FireResult data={status} locationKind={resultKind} onReset={reset} />}
-    {children}
+    {mode === "landing" && children}
   </main>;
 }

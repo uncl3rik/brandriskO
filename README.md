@@ -13,6 +13,7 @@ En fokuserad svensk webbapp som visar aktuell brandrisk, registrerat eldningsfö
 ## Datakällor
 
 - Brandrisk Ute API från Myndigheten för civilt försvar: `CurrentRisk`, `FireProhibition`, `RiskDailyForecast` och `RiskLevels`.
+- SMHI SNOW för vind, byvind, luftfuktighet, nederbörd och temperatur som komplement till brandriskprognosen. Se [väderunderlaget](docs/weather.md).
 - OpenStreetMap Nominatim-kompatibel tjänst för svensk orts- och postnummersökning. Flera träffar kräver ett aktivt val. GPS-positioner skickas inte till geokodningstjänsten.
 
 ## Köra lokalt

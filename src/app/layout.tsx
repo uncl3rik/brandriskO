@@ -38,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="sv" className={`${geist.variable} ${geistMono.variable}`}><body>
+  return <html lang="sv" data-scroll-behavior="smooth" className={`${geist.variable} ${geistMono.variable}`}><body>
     <a className="skip-link" href="#main-content">Hoppa till innehållet</a>
     <div className="site-shell"><SiteHeader />{children}<SiteFooter /></div>
   </body></html>;

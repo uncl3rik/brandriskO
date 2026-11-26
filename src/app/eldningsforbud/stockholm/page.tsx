@@ -17,7 +17,7 @@ export default function StockholmPage() {
     title="Eldningsförbud i Stockholm"
     intro="Ska du elda eller grilla i Stockholms kommun? Här hittar du rätt lokala källor och hjälp att kontrollera platsen. Stockholms kommun är en del av Stockholms län; besked för länet och en enskild plats behöver läsas tillsammans."
     parent={{ href: "/eldningsforbud", label: "Eldningsförbud" }}
-    actionLabel="Kontrollera din exakta plats →"
+    actionLabel="Kontrollera din exakta plats"
   >
     <section aria-labelledby="today-heading">
       <h2 id="today-heading">Är det eldningsförbud i Stockholm idag?</h2>
@@ -47,7 +47,7 @@ export default function StockholmPage() {
     </section>
     <section>
       <h2>Brandrisk i Stockholm är en separat uppgift</h2>
-      <p>Vill du se temperatur, luftfuktighet och vind inför utflykten? <Link href="/">Välj plats i verktyget</Link> så visas en väderprognos nära din sökpunkt tillsammans med resultatet. Ingen prognos för centrala Stockholm väljs automatiskt här.</p>
+      <p><Link href="/">Välj plats i verktyget</Link> för att kontrollera brandrisk och registrerad förbudsstatus. Vind, luftfuktighet, nederbörd och temperatur visas som kompletterande uppgifter för sökpunkten.</p>
       <p>En <Link href="/brandrisknivaer">brandrisknivå beskriver prognosen</Link>, inte vilka aktiviteter ett beslut förbjuder. Vårt verktyg hämtar båda uppgifterna för punkten du väljer och visar när kontrollen gjordes. Om data saknas behöver du gå direkt till de lokala källorna ovan.</p>
       <p><Link href="/om">Så fungerar tjänsten och datakällorna</Link>.</p>
     </section>

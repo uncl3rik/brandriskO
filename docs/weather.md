@@ -1,26 +1,24 @@
-# Väder vid vald plats
+# Väder som komplement till brandrisk
 
-## Utekoll, november 2026
+Brandrisk.info fokuserar på myndighetens sammanvägda brandrisk, registrerade eldningsförbud och brandriskprognos. Resultatet visar risknivån först och förbudsstatus separat. Saknad risknivå visas tydligt även utanför brandsäsongen och ersätts aldrig av ett väderbesked.
 
-Vädret är huvudvyn året runt, med vind (medelvind, riktning och byvind), temperatur och relativ luftfuktighet som tre huvudvärden. Kompasspilen pekar mot vindens ursprung, inte dess rörelseriktning. Vid vindstilla eller saknad vind visas ingen riktningspil. `wind_from_direction` och `wind_speed_of_gust` hämtas från SMHI och ogiltiga/saknade värden blir aldrig noll.
+## Relevanta variabler
 
-Brandrisk med giltig nivå visas alltid oavsett kalendermånad. Utan nivå visas ett kort saknas-besked och myndighetens beskrivning kan fällas ut. Prognosen visar väder utan upprepade tomma riskkort när alla risknivåer saknas. Eldningsförbudet visas alltid, även när brandriskprognosen saknas.
+Vind (medelvind, riktning och byvind), relativ luftfuktighet, nederbörd och lufttemperatur visas efter brandriskprognosen som kompletterande uppgifter. Molnighet, vädersymboler, kompassillustration och allmänna väderprognoser för kommande dagar har tagits bort. Appen beräknar ingen egen risknivå från vädret.
 
-Resultatet börjar med en kompakt väderöversikt: temperatur, molnighet, vind och nederbörd. Luftfuktighet, modellens ålder, prognospunkt och källinformation finns i en utfällbar del. Molnsymbolen beskriver enbart molnighet, inte nederbördstyp.
+SMHI beskriver nederbörd, temperatur, vindhastighet och relativ luftfuktighet som indata i sina brandriskmodeller, tillsammans med bland annat solstrålning och snötäcke. Komplementet här är en punktprognos och visar inte samtliga modellindata: https://www.smhi.se/kunskapsbanken/meteorologi/vaderprognoser/brandriskprognoser
 
-Den gemensamma femdagarsvyn matchar väder och brandrisk på svenskt kalenderdatum. Vädret är det framtida prognossteg som ligger närmast lokal kl. 12, med faktisk tid utskriven. Det är inte en dygnssammanfattning eller dygnets högsta temperatur. Saknad riskprognos och saknade vädervärden markeras separat.
+Luftfuktighet mäter luften, inte markens torrhet. Nederbörd visas i mm för det uttryckliga intervallet `intervalParametersStartTime`–`time`, aldrig som dygnssumma. Vindriktningen anger var vinden kommer från. Saknade och ogiltiga värden visas som saknade, aldrig som noll.
 
-API-anropet hämtar nu hela tidsserien för `air_temperature`, `relative_humidity`, `wind_speed`, `cloud_area_fraction` och `precipitation_amount_mean`. Nederbörd visas i mm för intervallet `intervalParametersStartTime`–`time`, aldrig som dygnssumma. Ogiltiga eller saknade intervall ger saknat värde. Datumgrupperingen använder Europe/Stockholm även vid dygnsgränser och vintertid.
+## Hämtning och giltighet
 
-## Ursprunglig implementation
+`POST /api/weather` validerar koordinater och avrundar dem till två decimaler före hämtning från SMHI SNOW1gv1. Bara de relevanta parametrarna begärs: `air_temperature`, `relative_humidity`, `wind_speed`, `wind_from_direction`, `wind_speed_of_gust` och `precipitation_amount_mean`. API-svaret innehåller en närliggande prognostid, utan daglig väderserie.
 
-Platsresultatet visar temperatur, relativ luftfuktighet och vind från SMHI SNOW1gv1. Det är en punktprognos, inte ett kommunmedelvärde. Stockholmsguiden hänvisar till platsvalet utan en förvald väderprognos för centrum.
+Hämtningen cachas i tio minuter och har åtta sekunders timeout. En prognos som inte längre är giltig ger ett försök att hämta färska data. Klienten hämtar komplementet separat, så ett väderfel inte blockerar brandrisk eller förbudsstatus. Inga API-nycklar behövs.
 
-`POST /api/weather` validerar koordinater och avrundar dem till två decimaler före hämtning från SMHI. Hämtningen cachas i tio minuter och har åtta sekunders timeout. Inga API-nycklar behövs. Väder hämtas separat i klienten så att ett väderfel inte hindrar visning av brandrisk och förbudsstatus.
+Normaliseringen väljer närmaste kommande prognostid inom tre timmar och avvisar prognoser skapade för mer än tolv timmar sedan. Prognostid, källtid, prognospunkt och attribution visas. Alla visade tider är svensk tid.
 
-Normaliseringen väljer närmaste kommande prognostid inom tre timmar och avvisar prognoser skapade för mer än tolv timmar sedan. Saknade värden visas som saknade, aldrig som noll. Prognostid, källtid, prognospunkt och källa visas i kortet. Vädret ersätter inte brandriskprognos eller myndighetsbeslut.
+Brandriskprognosen för kommande dagar bygger enbart på Brandrisk Utes datum och risknivåer, upp till sex dygn. Finns inga användbara nivåer visas ett samlat saknas-besked. En enskild saknad dag bland tillgängliga prognosdagar markeras som saknad.
 
 Källa och dokumentation: https://opendata.smhi.se/metfcst/snow1gv1/
 Användningsvillkor: https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning
-
-Verifierat 2026-09-20: lint, produktionsbygge och samtliga 21 tester passerar. Lokal API-kontroll mot SMHI ger giltiga värden; felaktiga koordinater ger 400. Platsresultatet har kontrollerats i webbläsare med riktig prognosdata. Ingen publicering har utförts.

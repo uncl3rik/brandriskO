@@ -17,9 +17,10 @@ export default function Page() {
       <p>Orts- och postnummersökningen använder OpenStreetMap-data genom en Nominatim-kompatibel söktjänst. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMaps bidragsgivare</a>. Vid flera sökträffar får du välja vilken plats du menar.</p>
     </section>
     <section>
-      <h2>Väder för den valda platsen</h2>
-      <p>Temperatur, relativ luftfuktighet och vind hämtas separat från <a href="https://opendata.smhi.se/metfcst/snow1gv1/">SMHI:s väderprognos SNOW</a>. Positionen avrundas till två decimaler innan den skickas till SMHI. Resultatet gäller närmaste prognospunkt, inte hela kommunen. Prognosvärden väljs ut och avrundas för visning enligt <a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI:s villkor, CC BY 4.0</a>.</p>
-      <p>Väderrutan visar närmaste kommande prognostid inom tre timmar och kan återanvända källdata i upp till tio minuter. Luftfuktighet är inte ett mått på markens torrhet. Om väderuppgifter saknas påverkar det inte kontrollen av brandrisk och eldningsförbud.</p>
+      <h2>Väder som stöd för att förstå brandrisken</h2>
+      <p>Vind, byvind, relativ luftfuktighet, nederbörd och temperatur hämtas separat från <a href="https://opendata.smhi.se/metfcst/snow1gv1/">SMHI:s väderprognos SNOW</a>. Uppgifterna kompletterar myndighetens brandriskprognos. Tjänsten beräknar ingen egen risknivå från vädervärdena.</p>
+      <p>Positionen avrundas till två decimaler innan den skickas till SMHI. Resultatet gäller närmaste prognospunkt och närmaste kommande prognostid inom tre timmar. Källdata kan återanvändas i upp till tio minuter. Värden avrundas för visning enligt <a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI:s villkor, CC BY 4.0</a>.</p>
+      <p>Luftfuktighet är inte ett mått på markens torrhet. Nederbörd avser angivet tidsintervall, inte hela dygnet. Om dessa kompletterande uppgifter saknas påverkar det inte kontrollen av brandrisk och eldningsförbud. Prognosen för kommande dagar visar enbart myndighetens brandrisknivåer.</p>
     </section>
     <section>
       <h2>Hur aktuella är resultaten?</h2>

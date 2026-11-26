@@ -19,7 +19,7 @@ export default function Page() {
     <section>
       <h2>Vilken plats och tid gäller prognosen?</h2>
       <p>Resultatet gäller punkten du har valt. Vid ortsökning kan det vara ortens centrum eller kommunens sökpunkt. Det beskriver inte hela kommunen, och lokala förhållanden kan skilja sig åt.</p>
-      <p>I resultatet visas prognosperiod och utfärdandetid när källan lämnar dem. Förbudskontrollens klockslag visar när tjänsten hämtade uppgifter, inte när prognosen skapades. Prognoslistan visar upp till fem tillgängliga datum.</p>
+      <p>I resultatet visas prognosperiod och utfärdandetid när källan lämnar dem. Förbudskontrollens klockslag visar när tjänsten hämtade uppgifter, inte när prognosen skapades. Prognoslistan visar upp till sex tillgängliga datum.</p>
     </section>
     <section>
       <h2>Vad betyder ett streck eller saknade data?</h2>
