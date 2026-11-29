@@ -1,19 +1,35 @@
-# Logotyp och ikoner, 2026-11-07
+# BrandRisk – logotyp och gränssnitt
 
-Grafiken kommer från användarens `brandrisk-logo-filer.zip`. Originalen i SVG och PNG finns i `public/`, inklusive vita varianter för mörka bakgrunder.
+## Ny profil, 2026-11-26
 
-- Sidhuvudet använder `public/brandrisk-logo.svg`, med symbol och ordmärke i originalets proportioner.
-- `src/app/favicon.ico` och `src/app/icon.png` kommer från paketets favicon respektive `favicon-32.png`.
-- `src/app/apple-icon.png` och `public/apple-touch-icon.png` använder paketets Apple-ikon.
-- Manifestets `public/icon-512.png` använder appikonen från paketet. `public/icon-192.png` är en nedskalad version.
-- `public/og.png` är en delningsbild på 1200 × 630 pixlar med den nya SVG-logotypen på webbplatsens cremefärgade bakgrund.
+Aktuell logotyp kommer från användarens `brandrisk-logo-mork.png`. Den oförändrade originalfilen finns i `public/brandrisk-logo-mork-original.png`. Originalet är bevarat. Både mörk och ljus logotypvariant behåller symbolens och ordmärkets former och proportioner.
 
-Next.js genererar ikonernas metadata från filerna i `src/app/`. Manifestikoner och delningsbilder använder versionsparametern `v=4` för att förnya cachelagrade bilder. Den tidigare logotypfilen har tagits bort.
+Logotypens färger är hämtade direkt ur bilden:
 
-## Gränssnitt, 2026-11-26
+- Kolsvart `#1c1917` för den ursprungliga mörka logotypvarianten, appikonerna och delningsbilden.
+- Orange `#ea580c` för återhållsamma varumärkesdetaljer.
+- Varmvitt `#faf8f4` för text på mörka ytor.
 
-Uttrycket är ljust, sakligt och varmt. Logotypen behålls i original; skogsgrönt används för huvudåtgärder och resultat, medan bärnsten ger små accenter i ikoner och punkten i rubriken ”Innan du eldar.”. Brandriskens signalfärger reserveras för risknivåerna.
+Gränssnittet behåller rubriken ”Innan du eldar.” och fokus på brandrisk, eldningsförbud och brandriskprognos. Risknivåernas gröna, gula och röda färger beskriver fortfarande risknivån; varumärkets orange färg används i logotypen, små ikoner och rubrikens punkt.
 
-Geist används med lugnare rubrikvikter, generös radlängd och en gemensam skala för avstånd och hörnradier. Navigationens aktiva sida får en ljusgrön yta. Sökning, guider och resultat delar samma knappar, fokusmarkeringar och utfällbara detaljer. Små hoverrörelser stängs av vid reducerad rörelse.
+Geist, gemensamma avstånd, diskreta ikoner och hörnradier ger ett sakligt men varmt uttryck. Hoverrörelser stängs av vid reducerad rörelse. Dokumentet anger ljust färgschema. Manifestets ljusa startbakgrund matchar sidan och temafärgen följer det ljusa sidhuvudet.
 
-Startsidan, guiderna och resultatet har granskats på dator och mobil, inklusive 320 px bredd. Höga risknivåer, skärpt förbud och en saknad prognosdag kontrollerades med tillfälliga exempeldata. Den tillfälliga granskningssidan ingår inte i appen.
+## Ljust naturtema, 2026-11-28
+
+Sidans huvudytor är varmvita (`#f6f7f2` och `#fffefb`), med dämpat gröna informationsytor (`#e9eee4`), skogsgrön text och skogsgröna huvudknappar (`#244d39`). Den aktiva navigationslänken har en ljusgrön bakgrund.
+
+Sidhuvud och navigation använder samma varmvita yta som sidans kort. Den ljusa logotypvarianten har mörkgrön text och originalets orange flamma och Risk-del. Resultatets sammanfattning har samma ljusgröna bakgrund och mörkgröna text som övriga informationsytor. Risknivåns siffra har mörk text på sin färgkodade bakgrund och skalan har mörkgröna aktiva steg, så att den är läsbar även i det ljusa temat. Guider, sökfält, laddning och felmeddelanden använder samma färgpalett.
+
+## Aktiva bildfiler
+
+- Sidhuvud: `public/brandrisk-logo-ljus.svg`. Ett SVG-färgfilter återger den ursprungliga grafiken med varmvitt underlag och mörkgrön Brand-text. Orange symbol och Risk-text behåller originalets färg.
+- Mörk variant: `public/brandrisk-logo-mork.png`, med tomrummet runt originalgrafiken beskuret.
+- Symbol: `public/brandrisk-mark.png`, hämtad från samma original.
+- Webbläsarikoner: `src/app/favicon.ico`, `src/app/icon.png` och `public/favicon-32.png`.
+- Apple-ikoner: `src/app/apple-icon.png` och `public/apple-touch-icon.png`.
+- Appikoner: `public/icon-192.png`, `public/icon-512.png` och `public/brandrisk-appikon-512.png`.
+- Delningsbild: `public/og.png`, 1200 × 630 pixlar, med nya logotypen och ”Innan du eldar.”.
+
+Ikonerna använder den nya flamsymbolen på logotypens mörka bakgrund. Bildfilerna förbereds med `pnpm assets:brand`; skriptet använder Sharp som ingår i Next.js-installationen och behåller originalgrafikens utseende. Inga nya bildbibliotek eller AI-genererade ersättningar behövs.
+
+Next.js genererar ikonernas metadata från filerna i `src/app/`. Manifestikoner och delningsbild använder versionsparametern `v=5`. Äldre SVG- och PNG-original från det tidigare logotyppaketet finns kvar i `public/` men används inte för appens aktuella profil.

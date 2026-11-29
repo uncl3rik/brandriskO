@@ -13,13 +13,13 @@ export function HomeIntro() {
     </section>
     <div className="guide-grid">
       <section className="guide-card">
-        <span className="guide-icon guide-icon-sage"><ShieldIcon size={22} /></span>
+        <span className="guide-icon guide-icon-neutral"><ShieldIcon size={22} /></span>
         <h2>Är det eldningsförbud idag?</h2>
         <p>Förbudsstatus och brandrisk är olika uppgifter. Läs det lokala beslutet för att se vilka områden och aktiviteter som omfattas.</p>
         <Link href="/eldningsforbud">Läs om eldningsförbud</Link>
       </section>
       <section className="guide-card">
-        <span className="guide-icon guide-icon-amber"><FireIcon size={22} /></span>
+        <span className="guide-icon guide-icon-brand"><FireIcon size={22} /></span>
         <h2>Vad betyder risknivån?</h2>
         <p>Den sammanvägda nivån hjälper dig att tolka brandrisken. Läs den tillsammans med myndighetens råd och prognosens giltighetstid.</p>
         <Link href="/brandrisknivaer">Förstå brandrisknivåerna</Link>

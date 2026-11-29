@@ -15,11 +15,12 @@ const navigation = [
 export function SiteHeader() {
   const pathname = usePathname();
   return <>
-    <header className="site-header">
-      <Link className="brand" href="/" aria-label="Brandrisk – startsida">
-        <Image className="brand-logo" src="/brandrisk-logo.svg" alt="" width={342.23} height={54} unoptimized preload />
+    <header className="site-header"><div className="site-header-inner">
+      <Link className="brand" href="/" aria-label="BrandRisk – startsida">
+        <Image className="brand-logo" src="/brandrisk-logo-ljus.svg" alt="" width={1623} height={324} unoptimized preload />
       </Link>
       <span className="authority-note"><ShieldIcon size={16} />Myndighetsdata · uppdateras löpande</span>
+    </div>
     </header>
     <nav className="site-nav" aria-label="Huvudnavigation">
       <div className="site-nav-inner">
